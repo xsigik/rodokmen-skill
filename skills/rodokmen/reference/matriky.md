@@ -241,8 +241,8 @@ vsi a sňatek byl v oddílu městyse; ves měla oddíl až na snímcích 380–4
   font“; totéž `montage` s popisky) – pořadí výřezů raději vypiš zvlášť.
 - Ověření čtení: `python3 -I tools/overit.py <snímek> x0,y0,x1,y1 pracovni/over [v] [--kontrast]` (zlomky 0–1, ne pixely) – zápis rozdělený na dvě poloviny
   zmenšené na nejvýš 1900 px (dvoustrana je jinak nečitelná). `--kontrast` u vybledlých snímků (viz Čtení písma).
-- Výřez pro web (`vyrez.py`) dělej jen na **čtený zápis** (případně s hlavičkou sloupců), ne na celou dvoustranu –
-  na webu by byl nečitelně malý. Celá stránka je v `zdroje/` a na portálu přes odkaz.
+- Výřez pro web (`vyrez.py`) dělej jen na **řádek čteného zápisu**, ne na celou dvoustranu – na webu by byl nečitelně
+  malý. Hlavičku sloupců, je-li nahoře na stránce, připoj `--hlavicka y0,y1`. Celá stránka je v `zdroje/` a na portálu přes odkaz.
 
 ## Technické pasti (Windows) – napiš je i pomocníkům do zadání
 (Nahrazují první dva body macOS sekce; body o `overit.py` a výřezu platí i tady.)

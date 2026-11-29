@@ -72,9 +72,9 @@ HLEDEJ (projdi VŠECHNY):
 - Kontrolní zápis nenalezen nebo chybí stav snímků → výsledek ber jako neúplný, „nenalezeno“ neplatí.
 - Výsledek je v odpovědi pomocníka; jeho pracovní obrázky neotvírej. Každý nález ověř na jednom obrázku: u hledače
   `tools/overit.py` (viz `SKILL.md`, „Pomocníci“), u připravovače `nahled.jpg`. Teprve pak ho zapiš jako `doc`.
-- Po připravovači: sporná místa (`sporne.md`) dej rozhodci, pak `tools/vyrez.py` a `tools/ramecek.py` se souřadnicemi
-  z `vyrez.txt`, prohlédni `pracovni/ramecek_<klíč>.jpg`, zapiš `z.json` a `p.json` přes `tools/zapis.py`, osoby podle
-  `navrh.md`, řádek deníku a `tools/kontrola.py`.
+- Po připravovači: sporná místa (`sporne.md`) dej rozhodci, pak `python3 -I tools/vyrez.py <obsah vyrez.txt>` (bez
+  `--nahled`) a příkaz `ramecek.py`, který vypíše; prohlédni `pracovni/ramecek_<klíč>.jpg`, zapiš `z.json` a `p.json`
+  přes `tools/zapis.py`, osoby podle `navrh.md`, řádek deníku a `tools/kontrola.py`.
 - Rozliš „zápis doložen“ a „vazba na rodinu doložena“: shoda jména z rejstříku je kandidát, ne doklad.
 - Prošlý rozsah (i bez nálezu) zapiš do deníku, ať se stejné snímky neprocházejí znovu; „neprošlo se“ zadej znovu.
 - Co stav snímků prozradil o rozvržení knihy (kde začíná rok, obec, rejstřík), ověř a doplň do `orientace` svazku.

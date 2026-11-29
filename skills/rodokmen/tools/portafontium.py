@@ -14,7 +14,7 @@ Použití (z kořene projektu `python3 -I tools/portafontium.py …`, na Windows
   portafontium.py scitani "<obec>" [rok]     -> obec ve všech okresech daného roku (výchozí 1921; i německý název)
   portafontium.py domy <id>                  -> domy obce (číslo domu → id) a tentýž dům v jiných letech sčítání
   portafontium.py info <kniha>               -> popis knihy (signatura, druh, text desky…) a počet snímků
-                                                <kniha> = část adresy knihy, např. „dolni-bela-17“, nebo id domu ze sčítání
+                                                <kniha> = část adresy knihy, např. „dolni-bela-17“ (i klíč svazku „pf_dolni-bela-17“), nebo id domu ze sčítání
   portafontium.py snimek <kniha> <snímek> <vystup.jpg> [nahled] [x0,y0,x1,y1]
                                              -> snímek v plném rozlišení (IIIF, jeden požadavek); „nahled“ = 1/4;
                                                 x0,y0,x1,y1 = jen výřez (zlomky 0..1)
@@ -118,6 +118,8 @@ def text(s):
 
 def kniha_page(kniha):
     kniha = kniha.strip("/").split("/")[-1]
+    if kniha.startswith("pf_"):   # klíč svazku z data/svazky.json (pf_<kniha>) – kniha je za předponou
+        kniha = kniha[3:]
     os.makedirs(CACHE, exist_ok=True)
     path = os.path.join(CACHE, kniha + ".html")
     if os.path.exists(path):

@@ -6,8 +6,8 @@ a připrav podklady k zápisu do dat. Do dat zapisuje a o totožnosti předka ro
 Vše potřebné je tady a v zadání – skill `rodokmen` nenačítej.
 
 ## Pravidla
-- Piš jen do `pracovni/pripravy/<klíč>/`. `data/`, `vyrezy/`, `zdroje/`, `tools/` a `web/` neměň; `tools/vyrez.py`
-  a `tools/ramecek.py` nespouštěj (zapisují mimo `pracovni/`) – navrhni jen souřadnice.
+- Piš jen do `pracovni/pripravy/<klíč>/`. `data/`, `vyrezy/`, `zdroje/`, `tools/` a `web/` neměň; `tools/ramecek.py`
+  nespouštěj a `tools/vyrez.py` jen s `--nahled` (bez něj zapisuje mimo `pracovni/`).
 - Snímek ber ze souboru v zadání. Chybí-li, stáhni ho nástrojem ze zadání (síť jen přes nástroje z `tools/`
   a brzdu `tools/slusne.py`, jedno stahování najednou). Hláška „zastavený“ nebo chybějící snímek bez nástroje =
   ohlas to a pokračuj dalším zápisem.
@@ -26,8 +26,8 @@ Vše potřebné je tady a v zadání – skill `rodokmen` nenačítej.
 |---|---|
 | `z.json` | položka pro `zaznamy.json`: `klic`, `svazek`, `snimek`, `druh`, `datum`, `nazev`, `shrnuti`, `odkaz` |
 | `p.json` | položka pro `prepisy.json`: `orig` po sloupcích (`[Název sloupce] text`), `cs` český překlad celými větami |
-| `vyrez.txt` | výřez zápisu jako zlomky 0–1 stránky (`x0,y0,x1,y1`, velkoryse: s hlavičkou sloupců a okrajem) a rámeček čteného místa jako zlomky 0–1 **výřezu** |
-| `nahled.jpg` | navržený výřez s nakresleným rámečkem, nejvýš 1800 px (`magick`) – jediný obrázek, který zadavatel otevře |
+| `vyrez.txt` | jeden řádek: `<snímek> <klíč> x0,y0,x1,y1 --hlavicka y0,y1 --ramecek x0,y0,x1,y1` – výřez = **jen řádek zápisu** (zlomky 0–1 stránky, i s poznámkami na okraji a podpisy, celou šířkou zápisu přes obě strany knihy); `--hlavicka` = pás hlavičky sloupců (zlomky výšky stránky; vynech, když hlavička k zápisu přiléhá nebo žádná není); `--ramecek` = čtené místo jako zlomky 0–1 řádku zápisu (vynech, když je to celý řádek) |
+| `nahled.jpg` | `python3 -I tools/vyrez.py <obsah vyrez.txt> --nahled pracovni/pripravy/<klíč>/nahled.jpg` – přesně to, co pak vznikne na webu, s rámečkem; jediný obrázek, který zadavatel otevře |
 | `navrh.md` | **Osoby:** nové údaje, poznámky, nové osoby a boční příbuzní, u každého údaje pole zápisu, ze kterého je. **Totožnost:** co mluví pro a proti tomu, že jde o hledanou osobu (dům, věk, rodiče, stav), a rozpory s tím, co o ní zadání uvádí. |
 | `sporne.md` | nejistá místa pro rozhodce: klíč, pole, otázka, souřadnice. **Bez tvého čtení.** |
 
