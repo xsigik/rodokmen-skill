@@ -6,6 +6,26 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.11.5-xsigik – 29. 11. 2026
+
+**Nové**
+- Šetření limitu (#32, #34, souhrn #38): ve skillu oddíl „Šetři rozhovor“ – zápisy se čtou z výřezu, každý obrázek
+  jen jednou, v kole s více zápisy čte pomocník a hlavní model otevře jen jeden náhled na zápis; konec deníku
+  krátce (`tail -c 4000`), `STAV.md` do 10 000 znaků, v prohlížeči text místo snímků obrazovky.
+- Role pomocníků ve skillu (#33): `hledac`, `pripravovac` (nový – přečte nalezený zápis, navrhne výřez, rámeček,
+  přepis a údaje osob), `ctenar`, `rozhodce`, `analytik` v `reference/pomocnici/`. Pomocník načte jen svou roli,
+  ne celý skill; nejvýš 40 otevřených obrázků za běh. Názvy podle role, ne podle modelu.
+- `vyrez.py`: výřez je jen řádek zápisu, hlavičku sloupců připojí `--hlavicka y0,y1`; `--ramecek` vypíše hotový
+  příkaz `ramecek.py`, `--nahled` udělá jen kontrolní obrázek.
+- Obsahuje i nevydanou verzi 0.11.4-xsigik (rádci pro OMP, „Platné podmínky uživatele“ ve `STAV.md`, níže).
+
+**Opravy**
+- `portafontium.py` přijme knihu i jako klíč svazku `pf_…` (dřív `link pf_kniha` vracel 404).
+
+**Návody**
+- Existující projekt: definice pomocníků v `.omp/agents/` pojmenované podle modelu (`gpt-…`) přejmenuj podle role
+  a jejich text nahraď souborem role z `reference/pomocnici/`.
+
 ## 0.11.4-xsigik – 27. 11. 2026
 
 **Nové**
