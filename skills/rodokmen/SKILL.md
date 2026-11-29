@@ -19,7 +19,7 @@ z hlavičky `[Skill file: …]`, jinak ji vypíše `realpath skill://rodokmen`).
 Najdeš v ní `tools/` (nástroje), `template/` (šablona projektu a webu) a `reference/` (podrobné návody – čti je, až je potřebuješ):
 `instalace.md` (příprava počítače, Windows), `matriky.md` (čtení matrik, pasti), `portaly.md` (archivy), `metodika.md`
 (spojování záznamů, ztotožnění, mrtvé body, prameny mimo ČR), `data.md` (formát dat, import stromu), `pribehy.md`,
-`web.md`, `soukromi.md`.
+`web.md`, `soukromi.md`, `zadani_pomocnika.md` a `pomocnici/` (zadání a role pomocníků).
 
 ## Jak mluvit s uživatelem
 - **Česky, stručně, lidsky.** Žádný žargon bez vysvětlení (Kekulé, N/O/Z, apu…). Místo „commitnu“ řekni „uložím“.
@@ -34,7 +34,7 @@ Najdeš v ní `tools/` (nástroje), `template/` (šablona projektu a webu) a `re
 - Dnešní datum (do deníku, STAV.md) ber z příkazu `date`, ne z hlavy.
 
 ## Na začátku každé konverzace
-1. Jsi ve složce projektu? (`data/STAV.md` existuje.) → Přečti `data/STAV.md`, konec `data/research_log.md`
+1. Jsi ve složce projektu? (`data/STAV.md` existuje.) → Přečti `data/STAV.md`, konec deníku (`tail -c 4000 data/research_log.md`)
    a pokračuj podle sekce „Rozpracováno“. Krátce uživateli shrň, kde jste skončili. Pokyn uživatele, který platí
    i dál (pořadí kroků, co přečte sám, co nezveřejnit, výjimka z pravidel archivu), zapiš hned do „Platné podmínky
    uživatele“ ve `STAV.md` a po splnění smaž; chybí-li ten oddíl (starší projekt), založ ho pod „Pro koho“.
@@ -102,7 +102,8 @@ Základní smyčka pro každou osobu:
    FamilySearch (`portaly.md`, „FamilySearch v Chromu uživatele“). Sňatek hledej nejdřív ve farnosti nevěsty. Je-li ke svazku
    rejstřík, začni jím.
 4. **Stáhni snímek** do `pracovni/<svazek>/` a nech ho tam – před dalším stažením se podívej, jestli ho už nemáš.
-   Najdi zápis, **přečti ho sám ze snímku** (přiblíž si výřez v plném rozlišení).
+   Najdi zápis a **přečti ho z výřezu v plném rozlišení**; v kole s více zápisy čtení připraví pomocník
+   (Šetři rozhovor níže).
 5. **Zapiš nález** (vždy všech 6 kroků, i když to zdržuje):
    1. svazek do `data/svazky.json` (ARON: `python3 -I tools/aron_img.py <apu> svazek`, jinak `tools/zapis.py svazky`), ověřené rozvržení knihy
       pak do jeho pole `orientace` (`reference/data.md`),
@@ -165,28 +166,58 @@ pro každý web pro všechny procesy na počítači.
 - **Mezipaměť obrázků:** co se stáhne přes brzdu, uloží se a příště se vezme z disku (`tools/cache.py`, společná pro
   všechny projekty; `cache.py stav` ukáže úsporu). Snímky eBadatelny ukládej z prohlížeče (`portaly.md`).
 
+### Šetři rozhovor – co otevřeš, platíš v každém dalším kroku
+Každý obrázek a každý dlouhý výpis zůstává v rozhovoru a posílá se znovu s každým dalším krokem. V měřených
+sezeních šla většina spotřeby na obrázky; hlavní model jich otevřel tisíce, čtvrtinu z toho snímky obrazovky.
+- **Čti z výřezu, ne z celé strany.** Celou stranu otevři nejvýš jednou, zmenšenou, jen pro polohu zápisu; čti
+  z výřezu v plném rozlišení. Výřezy nezmenšuj – drobný kurent pak nejde přečíst.
+- **Každý obrázek otevři jednou** a přečtené hned zapiš (do přepisu nebo `pracovni/`); dál čti ze zápisu.
+- **Kolo s více zápisy: stahuj naslepo, čte pomocník.** Snímky stáhni nástrojem bez otevírání a čtení dej
+  roli `pripravovac` (Pomocníci níže). Sám otevři u každého zápisu jen jeho `nahled.jpg` a kontrolní rámeček.
+  Jednotlivý zápis přečti sám.
+- **Prohlížeč:** stav stránky zjišťuj textem (adresa, text stránky, síťové požadavky). Snímek obrazovky jen
+  tam, kde z něj čteš zápis, a oříznutý na zápis. Seznam otevřených záložek filtruj podle adresy archivu –
+  celý výpis má desítky tisíc znaků a jsou v něm soukromé záložky uživatele.
+- **Deník:** `tail -c 4000 data/research_log.md` (řádky jsou dlouhé; `tail -n 80` vrátí desítky tisíc znaků).
+  Starší hledání vyhledej: `grep -n "jméno" data/research_log.md | cut -c1-300`.
+- **`data/osoby.py`:** osoba je jeden dlouhý řádek. Hledej `grep -n "jméno\|^ *12:" data/osoby.py | cut -c1-300`
+  a čti jen řádky, které měníš; víc změn pošli jedním voláním úprav. Soubor celý nečti.
+- **`data/STAV.md` drž do 10 000 znaků:** hotové věci z „Rozpracováno“ maž, jsou v deníku.
+- **Před otevřením souboru vypiš složku** (`ls`); název neodhaduj.
+- **Tiché ukládání:** `git commit -q`; výpis změněných souborů nevypisuj.
+
 ### Pomocníci (subagenti) – šetrně
 Na velké kolo (např. „projdi 5 svazků a najdi všechny Nováky“) můžeš pustit 2–4 pomocníky paralelně, každého na
 jinou větev nebo archiv (jedno kolo ≈ 15–25 nových předků). Stojí hodně kreditů – před velkým kolem řekni uživateli,
-co plánuješ a proč, a nech si to schválit. **Spouštěj je na levnějším modelu** (Claude Code: Agent s `model: "sonnet"`; Codex: `spawn_agent` s `model` na levnější model z jeho nabídky;
-OMP: pomocníci běží jako agent `task` a levnější model mu nastaví uživatel v `/agents`, nabídni mu to):
-hledání a první čtení zvládnou, ověření na snímku a zápis do dat děláš ty. Řekni to uživateli, ať ví, proč kredity
-tolik neubývají.
-- Zadání sestav podle `reference/zadani_pomocnika.md`. Přesné zadání: svazek, snímky, koho hledat, formát výsledku (klíč, snímek, souřadnice zápisu, přepis), technické
-  pasti z `reference/matriky.md` a pravidla brzdy (síť jen přes `tools/slusne.py`, při hlášce „zastavený“ skončit
-  a ohlásit). Ať u každého prošlého snímku napíše, co na něm skutečně přečetl (rok, první jméno), a zmíní i zjevně
-  související výskyty. Rejstřík ať čte po sloupcích (`mapa_knihy.py … --sloupce`, `reference/matriky.md` → Čtení
-  písma) – jeho „v rejstříku není“ bez toho neber jako výsledek.
-- Pomocník píše jen do `pracovni/pom_<větev>/`, **do `data/` nikdy**. Zapisuješ ty; výstupy nemaž, dokud nejsou vytěžené.
+co plánuješ a proč, a nech si to schválit.
+
+| Role | Co dělá | Model |
+|---|---|---|
+| `hledac` | najde zadané zápisy v knize a popíše, kde jsou | levnější pracovní |
+| `pripravovac` | přečte nalezený zápis, navrhne výřez, rámeček, přepis a údaje osob | Opus 5.5, střední úsilí (Claude Code: `model: "opus"`; OMP: `anthropic/claude-opus-5-5:medium`) |
+| `ctenar` | druhé nezávislé čtení výřezů proti přepisu | jiný než ten, který zápis četl (nejlépe jiného výrobce) |
+| `rozhodce` | sporná místa naslepo na zvětšenině | nejsilnější |
+| `analytik` | kontrola logiky větve a plán na mezery, jen z dat | jiný než hlavní, je-li k dispozici |
+
+Pravidla rolí jsou v `reference/pomocnici/<role>.md`, zadání sestav podle `reference/zadani_pomocnika.md`.
+**Pomocník načte svou roli, ne tento skill** (první řádek zadání). Model nastav takto – Claude Code: Agent
+s `model` (levnější pracovní = `"sonnet"`); Codex: `spawn_agent` s `model` z jeho nabídky; OMP: pomocníci běží jako
+agent `task` nebo jako uložená definice role a model jim nastaví uživatel v `/agents`, nabídni mu to. Hledání
+a první čtení levnější model zvládne; řekni to uživateli, ať ví, proč kredity tolik neubývají. Připravovač šetří
+kratším rozhovorem, ne levnějším modelem.
+- Rejstřík ať hledač čte po sloupcích (`mapa_knihy.py … --sloupce`, `reference/matriky.md` → Čtení písma) – jeho
+  „v rejstříku není“ bez toho neber jako výsledek.
+- Pomocník píše jen do `pracovni/` (složka podle role), **do `data/` nikdy**. Zapisuješ ty; výstupy nemaž, dokud nejsou vytěžené.
 - **Záporný výsledek pomocníka („prošel jsem snímky 20–60, není tam“) není hotový výsledek** – chybné „není“ schová
   předka natrvalo. Přijmi ho jen s dokladem: u každého snímku první a poslední jméno a rozsah dat, čtené ve zvětšení
   (celá strana zmenšená na obrazovku nestačí); navazující úseky ať se o snímek překrývají. Do zadání mu napiš strukturu
   pramene (co je v kterém sloupci, jestli je rejstřík jen zemřelých, nebo společný). V deníku rozliš úsek prošlý
   **s dokladem** a jen **orientačně** – „už prošlé, znovu nehledat“ platí jen pro první. Čtení knihy bez rejstříku
   (hledání naslepo) dej silnějšímu modelu, ne levnějšímu.
-- **Jejich čtení vždy ověř sám na snímku** (`python3 -I tools/overit.py <snímek> x0,y0,x1,y1 pracovni/over`, zlomky
-  0–1, rozdělí zápis na dvě čitelné poloviny), než ho zapíšeš jako `doc`. Uživateli to vysvětli správně: je to stejný
-  model, jde o princip čtyř očí – pomocník nemá kontext (dvě rodiny stejného jména ve vsi).
+- **Jejich čtení vždy ověř sám na jednom obrázku**, než ho zapíšeš jako `doc`: po hledači
+  `python3 -I tools/overit.py <snímek> x0,y0,x1,y1 pracovni/over` (zlomky 0–1, rozdělí zápis na dvě čitelné
+  poloviny), po připravovači jeho `nahled.jpg`. Uživateli to vysvětli správně: jde o princip čtyř očí – pomocník
+  nemá kontext (dvě rodiny stejného jména ve vsi).
 - Na špatně čitelné knihy (kurent 1. poloviny 19. století, vybledlé snímky) pomocníky nepouštěj, nebo jim dej přesný
   snímek; ARON a Porta fontium zvládají dobře. Prohlížeč může mít najednou jen jeden pomocník, proto dávej přednost
   nástrojům bez prohlížeče.
@@ -241,7 +272,7 @@ připomeň uživateli, že je může poslat správci skillu:
 - Nezadávej za uživatele hesla, platební údaje, neřeš CAPTCHA, nekupuj předplatné.
 - Neobcházej brzdu `tools/slusne.py` ani blokaci archivu.
 - Nedávej na web podrobnosti o žijících lidech bez jejich souhlasu.
-- Nepřepisuj data bez zálohy v gitu; po větším kroku navrhni uložení (`git add -A && git commit -m "…"`).
+- Nepřepisuj data bez zálohy v gitu; po větším kroku navrhni uložení (`git add -A && git commit -q -m "…"`).
 
 ## Soubory projektu
 `data/`: `STAV.md` (vstupní bod), `osoby.py` (předci, `LINES`, `SIDE`, `ISSUES`, `HYPOTEZY`, `SAME`), `zaznamy.json`,

@@ -1,7 +1,7 @@
 # Stav rodokmenu a pravidla práce
 
 Tento soubor je vstupní bod. Po každém restartu (nová konverzace, zkrácený kontext) ho Claude čte jako první,
-pak konec `research_log.md` a sekci „Rozpracováno“.
+pak konec `research_log.md` a sekci „Rozpracováno“. Drž ho do 10 000 znaků: hotové věci maž, jsou v deníku.
 
 ## Pro koho
 - Výchozí osoba: (doplnit – jméno, rok a místo narození)
