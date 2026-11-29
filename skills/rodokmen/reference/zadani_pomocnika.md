@@ -15,9 +15,11 @@ tabulky v `SKILL.md`, „Pomocníci“. Úvodní řádek zadání pak odpadá. D
 ## Než zadání napíšeš (dělá hlavní model)
 - **Malá dávka:** 4–6 osob na hledače, jedna fara / jedna kniha / jeden archiv; nejvýš 5 zápisů na připravovače,
   30 klíčů na čtenáře. Víc pomocníků nad jedním portálem ho přetíží – rozlož je mezi archivy.
-- **Rozpočet obrázků:** role dovolují nejvýš 40 otevřených obrázků za běh. V měřených sezeních otevřel pomocník
-  běžně 40 obrázků, každý desátý přes 110 a rekordman 433; každý obrázek se přitom posílá znovu v každém dalším
-  kroku a starší pomocník přestane vidět („media removed“). Delší knihu rozděl do dalších zadání.
+- **Rozpočet obrázků:** role dovolují nejvýš 40 otevřených obrázků za běh – počítá se každý otevřený soubor, tedy
+  i každá polovina dvoustrany, náhled a zvětšenina. Dvoustrana čtená po polovinách = 2–3 obrázky, takže na jednoho
+  hledače nejvýš ~12 dvoustran (~25 jednostran). V měřených sezeních otevřel pomocník běžně 40 obrázků, každý desátý
+  přes 110 a rekordman 433; každý obrázek se přitom posílá znovu v každém dalším kroku a starší pomocník přestane
+  vidět („media removed“). Delší úsek rozděl mezi víc pomocníků nebo do dalších zadání.
 - **Orientaci v knize udělej sám:** najdi knihu, rejstřík a přepočet snímek ↔ folio (pagina), ověř ho na jednom
   snímku a hledači dej **uzavřený seznam snímků**. Výchozí bod je pole `orientace` svazku v `data/svazky.json`;
   co ověříš nově, doplň tam (jak, viz `reference/data.md`, `svazky.json` → `orientace`). Hledač, který hledá,

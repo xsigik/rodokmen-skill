@@ -6,6 +6,18 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.11.6-xsigik – 29. 11. 2026
+
+**Nové**
+- Aktualizace projektu teď aktualizuje i `AGENTS.md` (tři verze jako u `web/` a `tools/`, vlastní doplňky projektu
+  zůstanou). Starší projekt ho při první aktualizaci dostane „ke kontrole“: změny převzít ručně, pak
+  `--vyreseno AGENTS.md`.
+- `AGENTS.md` projektu: konec deníku jen `tail -c 4000`, `STAV.md` do 10 000 znaků, hotové věci do
+  `data/STAV_archiv.md`.
+
+**Opravy**
+- Zadání pomocníka: do stropu 40 obrázků se počítá i každá polovina dvoustrany – na hledače nejvýš ~12 dvoustran.
+
 ## 0.11.5-xsigik – 29. 11. 2026
 
 **Nové**

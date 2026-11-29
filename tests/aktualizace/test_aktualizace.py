@@ -10,7 +10,7 @@ import glob, os, shutil, subprocess, sys, tempfile, time, traceback
 
 SKILL = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "skills/rodokmen")
 RADKY = [f"radek {i}" for i in range(1, 21)]
-POCET = 21   # počet případů v pripady()
+POCET = 22   # počet případů v pripady()
 PRESKOCENO = "přeskočeno: "   # případ, který tu nejde vyzkoušet (počítá se zvlášť)
 
 
@@ -363,6 +363,29 @@ def pripady(koren):
         assert cti(cizi) == "cizi\n", out
         assert not os.path.islink(proj(".skill_verze")) and cti(proj(".skill_verze")) == "9.9.9\n", out
         yield ".claude a .skill_verze jako odkaz mimo projekt se nezapíšou"
+
+    # 16. AGENTS.md: vlastní doplněk projektu + změna šablony → sloučit; bez uloženého základu jen nahlásit, nepřepsat
+    pokyny = os.path.join(s, "template", "AGENTS.md")
+    zapis(pokyny, text(RADKY))
+    zapis(proj("AGENTS.md"), text(RADKY))
+    spust(s, p)
+    assert cti(proj(".skill_sablona", "projekt", "AGENTS.md")) == text(RADKY)
+    zapis(proj("AGENTS.md"), text(RADKY) + "projektovy doplnek\n")
+    nove = zmen(RADKY, 0, "radek 1 nove pokyny")
+    zapis(pokyny, text(nove))
+    out = spust(s, p)
+    sloucene = text(nove) + "projektovy doplnek\n"
+    assert cti(proj("AGENTS.md")) == sloucene, out
+    assert "AGENTS.md" in sekce(out, "Sloučeno"), out
+    os.remove(proj(".skill_sablona", "projekt", "AGENTS.md"))
+    novejsi = zmen(nove, 1, "radek 2 jeste novejsi")
+    zapis(pokyny, text(novejsi))
+    out = spust(s, p)
+    assert cti(proj("AGENTS.md")) == sloucene, out
+    assert "AGENTS.md (nový v šabloně i v projektu)" in sekce(out, "Ke kontrole"), out
+    spust(s, p, "--vyreseno", "AGENTS.md")
+    assert cti(proj(".skill_sablona", "projekt", "AGENTS.md")) == text(novejsi)
+    yield "AGENTS.md se slučuje s vlastními doplňky; bez základu se jen nahlásí"
 
 
 def main():

@@ -202,6 +202,9 @@ o každém souboru a vypíše seznam:
   takže pozdější změny šablony přijdou při další aktualizaci; soubor v projektu nezmění. Bez záznamu uloží aktuální
   verzi šablony a řekne to. Do té doby se soubor hlásí při každé aktualizaci. Do ke kontrole patří i složka na místě
   souboru (nebo naopak) a na Windows a macOS cesty, které se liší jen velikostí písmen; ty skript nezmění.
+  **`AGENTS.md`** se aktualizuje stejně (základ v `.skill_sablona/projekt/`). Projekt založený před 0.11.6 základ nemá,
+  proto ho první aktualizace dá do „Ke kontrole“: převezmi změny z nové verze do `AGENTS.md` projektu (vlastní doplňky
+  nech), pak `--vyreseno AGENTS.md`. Další aktualizace ho pak sloučí samy.
 - **Smazáno v projektu**: soubor projekt smazal a šablona ho nezměnila, zůstane smazaný.
 - **Šablona už nemá**: soubor zůstal (skript nic nemaže) a hlásí se při každé aktualizaci. Zkontroluj, jestli ho web
   ještě potřebuje; případně ho smaž ručně a spusť `--vyreseno` s jeho cestou.

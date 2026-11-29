@@ -16,7 +16,8 @@ a .claude/launch.json (náhled v Claude desktop).
 Do .claude/settings.json doplní zákaz přímého curl/wget (stahování z archivů jde přes brzdu tools/slusne.py);
 ostatní nastavení v souboru nechá beze změny.
 Existující data nepřepisuje.
-Do .skill_sablona/ uloží kopii šablony web/ a tools/, ze které projekt vznikl (patří do gitu s projektem).
+Do .skill_sablona/ uloží kopii šablony web/, tools/ a AGENTS.md (v .skill_sablona/projekt/), ze které projekt vznikl
+(patří do gitu s projektem).
 Aktualizace staršího projektu (znovu spustit na stejnou složku) rozhodne o každém souboru web/ a tools/ podle
 tří verzí (uložená šablona, projekt, nová šablona): neupravený soubor přepíše, vlastní úpravu nechá, když se šablona
 nezměnila, a jinak sloučí po řádcích (git merge-file). Při konfliktu, bez gitu, u souboru přidaného projektem
@@ -27,7 +28,8 @@ Soubor, který šablona už nemá, nemaže: hlásí ho, dokud ho nesmažete ruč
 junction) mimo projekt a na místě záloh, složku místo souboru a cesty lišící se jen velikostí písmen ohlásí a přeskočí.
 Projekt bez .skill_sablona/ (ze starší verze) přepíše a původní verze změněných souborů uloží do
 pracovni/zaloha_<datum>/puvodni/.
-Starý CLAUDE.md se přejmenuje na AGENTS.md (obsah zůstane). WATCHDOG.yml (sestava rádců) zkopíruje jen do projektu,
+Starý CLAUDE.md se přejmenuje na AGENTS.md (obsah zůstane). AGENTS.md se aktualizuje jako soubory web/ a tools/
+(projekt bez uloženého základu ho hlásí „ke kontrole“ a nikdy ho nepřepíše). WATCHDOG.yml (sestava rádců) zkopíruje jen do projektu,
 který ho nemá; WATCHDOG.md (pokyny rádcům) patří skillu a aktualizace ho přepíše – vlastní body patří do
 .omp/WATCHDOG.md.
 """
@@ -47,6 +49,7 @@ def copy(src, out):
 
 SKIP = ("node_modules", "dist", ".astro", "__pycache__")
 SABLONA = ".skill_sablona"   # kopie šablony, ze které projekt vznikl (základ pro tříčestnou aktualizaci)
+POKYNY = "AGENTS.md"   # pokyny pro agenta v kořeni projektu; základ v .skill_sablona/projekt/
 CEKAJICI = "cekajici.json"   # v .skill_sablona/: návrhy z konfliktů, které čekají na --vyreseno
 VZDY_SABLONA = {"web/package-lock.json"}   # mění ho npm install, ne uživatel: neslučovat, vzít nový (starý do zálohy)
 NEROZLISUJE = os.name == "nt" or sys.platform == "darwin"   # disk běžně nerozlišuje velikost písmen
@@ -182,16 +185,17 @@ def navrh(dst, cek, jmeno, nova_zal, nova):
                       "zaloha": os.path.relpath(nova_zal, dst).replace(os.sep, "/")}
 
 
-def aktualizuj(src, dst, cast, jmena, zaloha, vysl, stary, cek):
+def aktualizuj(src, dst, cast, jmena, zaloha, vysl, stary, cek, zaklady=None):
     """Aktualizuje dst/cast podle tří verzí: původní šablona (dst/.skill_sablona/cast), projekt a nová šablona
     (soubory `jmena` ze src). Soubory, které nová šablona už nemá, jen hlásí. Uloženou šablonu posune jen tam, kde se
     nová verze do projektu dostala; návrhy z konfliktů zapíše do cek. stary=True: projekt bez .skill_sablona/.
+    zaklady = jiná složka uložené šablony (soubory v kořeni projektu); bere se jen `jmena`.
     Výsledek přidá do vysl[kategorie]."""
-    puvodni = os.path.join(dst, SABLONA, cast)
+    puvodni = zaklady or os.path.join(dst, SABLONA, cast)
     if mimo(dst, os.path.join(puvodni, "x"), os.path.join(dst, cast, "x")):   # celá složka je odkaz ven
         return
     skupiny = {}
-    for rel in sorted(set(jmena) | set(soubory(puvodni) if os.path.isdir(puvodni) else ())):
+    for rel in sorted(set(jmena) | set(soubory(puvodni) if os.path.isdir(puvodni) and not zaklady else ())):
         skupiny.setdefault(rel.lower() if NEROZLISUJE else rel, []).append(rel)
     for varianty in skupiny.values():
         if len(varianty) > 1:   # liší se jen velikostí písmen – na tomto disku je to jeden soubor: nic nezapisovat
@@ -202,7 +206,7 @@ def aktualizuj(src, dst, cast, jmena, zaloha, vysl, stary, cek):
         new, out, puv = os.path.join(src, rel), os.path.join(dst, cast, rel), os.path.join(puvodni, rel)
         nova_zal = os.path.join(zaloha, "nova_sablona", cast, rel)   # při konfliktu sem nová verze, projekt zůstane
         puvz = os.path.join(zaloha, "puvodni", cast, rel)
-        jmeno = cast + "/" + rel.replace(os.sep, "/")
+        jmeno = (cast + "/" if cast else "") + rel.replace(os.sep, "/")
         if mimo(dst, out, puv, nova_zal, puvz):
             continue
         nova = nova_verze(new) if rel in jmena else None
@@ -277,10 +281,13 @@ def vyresit(dst, cesta):
         print(f"POZOR: projekt nemá {SABLONA}/ – nejdřív ho aktualizujte (spusťte skript bez --vyreseno).")
         return False
     rel = os.path.normpath(os.path.relpath(cesta, dst) if os.path.isabs(cesta) else cesta).replace(os.sep, "/")
-    cast, _, zbytek = rel.partition("/")
-    src = {"web": os.path.join(SKILL, "template", "web"), "tools": os.path.join(SKILL, "tools")}.get(cast)
+    if rel == POKYNY:   # AGENTS.md v kořeni projektu, základ v .skill_sablona/projekt/
+        cast, zbytek, src = "projekt", rel, os.path.join(SKILL, "template")
+    else:
+        cast, _, zbytek = rel.partition("/")
+        src = {"web": os.path.join(SKILL, "template", "web"), "tools": os.path.join(SKILL, "tools")}.get(cast)
     if not src or not zbytek:
-        print(f"POZOR: {cesta} – zadejte cestu ve web/ nebo tools/ projektu (např. web/src/pages/index.astro).")
+        print(f"POZOR: {cesta} – zadejte AGENTS.md nebo cestu ve web/ či tools/ projektu (např. web/src/pages/index.astro).")
         return False
     new, puv = os.path.join(src, zbytek), os.path.join(dst, SABLONA, cast, zbytek)
     if mimo(dst, puv) or kolize(dst, puv):
@@ -288,6 +295,8 @@ def vyresit(dst, cesta):
         return False
     if cast == "web":
         v_sablone = os.path.isfile(new) and not set(zbytek.split("/")) & set(SKIP)
+    elif cast == "projekt":
+        v_sablone = os.path.isfile(new)
     else:
         v_sablone = os.path.isfile(new) and "/" not in zbytek and zbytek.endswith((".py", ".sh")) and zbytek != "novy_projekt.py"
     cek = nacti_cekajici(dst)
@@ -439,7 +448,11 @@ def main():
     if os.path.isfile(old) and not os.path.islink(old) and not os.path.lexists(agents):
         os.replace(old, agents)   # projekt ze starší verze: pokyny zůstanou, jen pod univerzálním názvem
         print("CLAUDE.md přejmenován na AGENTS.md.")
-    for name in ("AGENTS.md", "WATCHDOG.yml", ".gitignore", ".gitattributes", "poznamky_pro_skill.md",
+    # AGENTS.md jako web/ a tools/ (tři verze); projekt bez základu ho jen nahlásí, nikdy nepřepíše (stary=False)
+    aktualizuj(os.path.join(SKILL, "template"), dst, "", [POKYNY], zaloha, vysl, False, cek,
+               zaklady=os.path.join(dst, SABLONA, "projekt"))
+    uloz_cekajici(dst, cek)
+    for name in ("WATCHDOG.yml", ".gitignore", ".gitattributes", "poznamky_pro_skill.md",
                  os.path.join(".claude", "launch.json")):
         out, src = os.path.join(dst, name), os.path.join(SKILL, "template", name)
         if (os.path.exists(src) and not os.path.lexists(out) and not mimo(dst, out)

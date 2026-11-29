@@ -182,7 +182,8 @@ sezeních šla většina spotřeby na obrázky; hlavní model jich otevřel tis�
   Starší hledání vyhledej: `grep -n "jméno" data/research_log.md | cut -c1-300`.
 - **`data/osoby.py`:** osoba je jeden dlouhý řádek. Hledej `grep -n "jméno\|^ *12:" data/osoby.py | cut -c1-300`
   a čti jen řádky, které měníš; víc změn pošli jedním voláním úprav. Soubor celý nečti.
-- **`data/STAV.md` drž do 10 000 znaků:** hotové věci z „Rozpracováno“ maž, jsou v deníku.
+- **`data/STAV.md` drž do 10 000 znaků:** hotové a uzavřené věci z „Rozpracováno“ přesuň do `data/STAV_archiv.md`
+  (při navazování se nečte; podrobnosti jsou i v deníku).
 - **Před otevřením souboru vypiš složku** (`ls`); název neodhaduj.
 - **Tiché ukládání:** `git commit -q`; výpis změněných souborů nevypisuj.
 
