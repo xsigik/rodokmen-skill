@@ -23,15 +23,16 @@ class DataChecks(unittest.TestCase):
             4: dict(n="Jan Nový", y="1800–1860", st="unk"),
             8: dict(n="Josef Nový", y="† 1831", st="unk"),
             10: dict(n="František Marek", st="unk"),
+            16: dict(n="Karel Nový", st="unk"),
             21: dict(n="Marie Marková", y="1823–1890", st="unk"),
-            42: dict(n="Marie Marková", y="1823–1890", st="unk"),
+            33: dict(n="Marie Marková", y="1823–1890", st="unk"),
         }
         self.save_people()
         self.save_json("web.json", {"prihlaseni": {"otevreny": True}})
 
     def save_people(self, hypotheses=None):
         (self.project / "data/osoby.py").write_text(
-            f"P = {self.people!r}\nSAME = {{42: 21}}\nLINES = {{8: ('Noví', '')}}\n"
+            f"P = {self.people!r}\nSAME = {{33: 21}}\nLINES = {{8: ('Noví', '')}}\n"
             f"SIDE = []\nISSUES = []\nHYPOTEZY = {hypotheses or []!r}\n", encoding="utf-8")
 
     def save_json(self, name, value):
@@ -79,7 +80,7 @@ class DataChecks(unittest.TestCase):
         result = self.run_tool("kontrola.py")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("prababička", result.stdout)
-        # 21 and its alias 42 describe two legitimate degrees for the same URL.
+        # 21 and its alias 33 describe two legitimate degrees for the same URL.
         self.assertNotIn("„prapraprababička“", result.stdout)
         self.assertNotIn("„praprababička“", result.stdout)
 
