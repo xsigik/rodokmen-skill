@@ -21,8 +21,8 @@ tabulky v `SKILL.md`, „Pomocníci“. Úvodní řádek zadání pak odpadá. D
   přes 110 a rekordman 433; každý obrázek se přitom posílá znovu v každém dalším kroku a starší pomocník přestane
   vidět („media removed“). Delší úsek rozděl mezi víc pomocníků nebo do dalších zadání.
 - **Orientaci v knize udělej sám:** najdi knihu, rejstřík a přepočet snímek ↔ folio (pagina), ověř ho na jednom
-  snímku a hledači dej **uzavřený seznam snímků**. Výchozí bod je pole `orientace` svazku v `data/svazky.json`;
-  co ověříš nově, doplň tam (jak, viz `reference/data.md`, `svazky.json` → `orientace`). Hledač, který hledá,
+  snímku a hledači dej **uzavřený seznam snímků**. Výchozí bod je karta knihy (`knihy.py ukaz <klíč>`, u starších
+  projektů i pole `orientace` svazku); co ověříš nově, doplň do karty (`reference/data.md`). Hledač, který hledá,
   kde kniha začíná, spotřebuje většinu běhu na orientaci. Pozor: „fol.“ v rejstříku bývá pagina.
 - **Kontrolní zápis:** vyber jeden zápis ze stejné knihy, který už máš doložený (osoba, datum, snímek). Hledač ho
   musí najít jako první – tím ověříš, že čte správnou knihu a že mu snímky jdou.
@@ -51,7 +51,7 @@ NÁSTROJ: <např. python3 -I tools/portafontium.py snimek <kniha> <snímek> <sou
 
 KNIHA: <archiv, signatura, druh (N/O/Z), roky, odkaz>
 SNÍMKY: <uzavřený seznam nebo rozsah, např. 28–41>; přepočet: <snímek ≈ (folio + 1)/2 − 5>
-        orientace: <oddíly, rejstřík, co je v kterém sloupci – z pole orientace svazku>
+        orientace: <oddíly, rejstřík, co je v kterém sloupci – z karty knihy>
         už stažené: <cesty k souborům, nebo „nic“>
 
 KONTROLNÍ ZÁPIS (najdi nejdřív): <jméno, datum, dům> na snímku <n>.
@@ -79,4 +79,4 @@ HLEDEJ (projdi VŠECHNY):
   přes `tools/zapis.py`, osoby podle `navrh.md`, řádek deníku a `tools/kontrola.py`.
 - Rozliš „zápis doložen“ a „vazba na rodinu doložena“: shoda jména z rejstříku je kandidát, ne doklad.
 - Prošlý rozsah (i bez nálezu) zapiš do deníku, ať se stejné snímky neprocházejí znovu; „neprošlo se“ zadej znovu.
-- Co stav snímků prozradil o rozvržení knihy (kde začíná rok, obec, rejstřík), ověř a doplň do `orientace` svazku.
+- Co stav snímků prozradil o rozvržení knihy (kde začíná rok, obec, rejstřík), ověř a doplň do karty knihy (`knihy.py zapis`).

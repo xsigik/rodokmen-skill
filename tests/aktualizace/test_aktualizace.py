@@ -10,7 +10,7 @@ import glob, os, shutil, subprocess, sys, tempfile, time, traceback
 
 SKILL = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "skills/rodokmen")
 RADKY = [f"radek {i}" for i in range(1, 21)]
-POCET = 22   # počet případů v pripady()
+POCET = 23   # počet případů v pripady()
 PRESKOCENO = "přeskočeno: "   # případ, který tu nejde vyzkoušet (počítá se zvlášť)
 
 
@@ -386,6 +386,15 @@ def pripady(koren):
     spust(s, p, "--vyreseno", "AGENTS.md")
     assert cti(proj(".skill_sablona", "projekt", "AGENTS.md")) == text(novejsi)
     yield "AGENTS.md se slučuje s vlastními doplňky; bez základu se jen nahlásí"
+
+    # 17. projekt z původního skillu: AGENTS.md jen odkazuje na CLAUDE.md → pokyny z CLAUDE.md se přesunou do AGENTS.md
+    p17 = os.path.join(koren, "projekt_puvodni_skill")
+    zapis(os.path.join(p17, "CLAUDE.md"), "pokyny a vlastni doplnek\n")
+    zapis(os.path.join(p17, "AGENTS.md"), "# Projekt rodokmenu\n\nPravidla projektu jsou v souboru `CLAUDE.md`. Přečti ho.\n")
+    out = spust(s, p17)
+    assert cti(os.path.join(p17, "AGENTS.md")) == "pokyny a vlastni doplnek\n", out
+    assert not os.path.exists(os.path.join(p17, "CLAUDE.md")), out
+    yield "AGENTS.md, který jen odkazuje na CLAUDE.md, nahradí obsah CLAUDE.md"
 
 
 def main():

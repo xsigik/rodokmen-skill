@@ -20,6 +20,7 @@ Vše potřebné je tady a v zadání – skill `rodokmen` nenačítej.
   a skonči; neprošlé osoby a snímky označ „neprošlo se“. Dřív otevřené obrázky po desítkách dalších přestaneš vidět.
 - Soubor před otevřením ověř (`ls`); název neodhaduj. Když existuje a nástroj na čtení ho nevidí, počkej 30 s
   a zkus to jednou znovu. Nezobrazí-li se obrázek (prázdný, „media removed“), zastav se a napiš, u kterého snímku.
+- Hledáš-li v katalogu archivu, projdi všechny stránky výsledků.
 - Piš jen to, co jsi na snímku viděl. Nejisté čtení „(?)“, nečitelné „[…]“.
 - 7ber/7bris = září, 8ber = říjen, 9ber = listopad, Xber = prosinec.
 - Po KAŽDÉ osobě hned připiš výsledek do výstupního souboru – co je zapsané, se neztratí.
